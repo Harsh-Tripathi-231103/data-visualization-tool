@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Generator - Create Beautiful Data Visualizations</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Chart Generator</h1>
+            <p>Create beautiful, customizable charts and get ready-to-use code</p>
+        </div>
+    </header>
+
+    <!-- Main Application -->
+    <main class="main-container">
+        <div class="container">
+            <div class="app-grid">
+                <!-- Chart Type Selection -->
+                <section class="chart-selector">
+                    <h2>Choose Chart Type</h2>
+                    <div class="chart-types-grid" id="chartTypesGrid">
+                        <!-- Chart type cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Data Input Section -->
+                <section class="data-input">
+                    <h2>Enter Your Data</h2>
+                    
+                    <!-- Input Method Tabs -->
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="json">JSON Format</button>
+                        <button class="tab-btn" data-tab="form">Form Builder</button>
+                    </div>
+
+                    <!-- JSON Input -->
+                    <div class="input-content active" id="jsonInput">
+                        <div class="form-group">
+                            <label class="form-label" for="jsonData">Paste your JSON data:</label>
+                            <textarea id="jsonData" class="form-control json-textarea" placeholder="Paste your chart data in JSON format..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn--secondary btn--sm" id="loadSampleBtn">Load Sample Data</button>
+                            <button class="btn btn--outline btn--sm" id="clearDataBtn">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- Form Builder -->
+                    <div class="input-content" id="formInput">
+                        <div class="form-builder">
+                            <div class="form-group">
+                                <label class="form-label">Chart Title:</label>
+                                <input type="text" class="form-control" id="chartTitle" placeholder="Enter chart title">
+                            </div>
+                            
+                            <div class="data-entries" id="dataEntries">
+                                <!-- Dynamic form fields will be added here -->
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn btn--secondary btn--sm" id="addRowBtn">+ Add Row</button>
+                                <button class="btn btn--outline btn--sm" id="removeRowBtn">- Remove Row</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Messages -->
+                    <div class="error-message hidden" id="errorMessage"></div>
+                </section>
+
+                <!-- Chart Display & Code Export -->
+                <section class="chart-output">
+                    <h2>Generated Chart</h2>
+                    
+                    <!-- Output Tabs -->
+                    <div class="output-tabs">
+                        <button class="tab-btn active" data-tab="chart">Chart View</button>
+                        <button class="tab-btn" data-tab="code">Code View</button>
+                    </div>
+
+                    <!-- Chart Display -->
+                    <div class="output-content active" id="chartView">
+                        <div class="chart-container" style="position: relative; height: 400px;">
+                            <canvas id="previewChart"></canvas>
+                        </div>
+                        <div class="chart-info">
+                            <p class="chart-type-display">Selected: <span id="selectedChartType">None</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Code Display -->
+                    <div class="output-content" id="codeView">
+                        <div class="code-sections">
+                            <!-- HTML Code -->
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <h4>HTML</h4>
+                                    <button class="btn btn--sm btn--outline copy-btn" data-target="htmlCode">Copy HTML</button>
+                                </div>
+                                <pre><code id="htmlCode" class="code-block"></code></pre>
+                            </div>
+
+                            <!-- CSS Code -->
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <h4>CSS</h4>
+                                    <button class="btn btn--sm btn--outline copy-btn" data-target="cssCode">Copy CSS</button>
+                                </div>
+                                <pre><code id="cssCode" class="code-block"></code></pre>
+                            </div>
+
+                            <!-- JavaScript Code -->
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <h4>JavaScript</h4>
+                                    <button class="btn btn--sm btn--outline copy-btn" data-target="jsCode">Copy JS</button>
+                                </div>
+                                <pre><code id="jsCode" class="code-block"></code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Download Actions -->
+                        <div class="download-actions">
+                            <button class="btn btn--primary" id="downloadBtn">Download Complete HTML File</button>
+                            <button class="btn btn--secondary" id="copyAllBtn">Copy All Code</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success/Error Notifications -->
+    <div class="notification hidden" id="notification">
+        <div class="notification-content">
+            <span class="notification-message"></span>
+            <button class="notification-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
